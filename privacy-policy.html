@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Stacks Chrome Extension Privacy Policy</title>
+    <title>Stacks Privacy Policy</title>
     <style>
       :root {
         --bg: #f6f8fc;
@@ -80,79 +80,120 @@
   <body>
     <main>
       <section class="card">
-        <h1>Privacy Policy for Stacks</h1>
-        <p class="meta"><strong>Effective date:</strong> February 16, 2026</p>
+        <h1>Stacks Privacy Policy</h1>
+        <p><em>Effective date: September 5, 2026</em></p>
 
         <p>
-          This Privacy Policy describes how the <strong>Stacks</strong> Chrome extension handles information.
-          Stacks is designed to organize browser tabs/windows and save your link stacks locally.
+          This Privacy Policy describes how <strong>Stacks</strong> handles information across its two
+          surfaces: the <strong>Stacks iOS app</strong> (with its share extension) and the
+          <strong>Stacks Chrome extension</strong>. Stacks helps you save, organize, and revisit links.
         </p>
 
         <h2>Summary</h2>
         <ul>
-          <li>Stacks does <strong>not</strong> sell your data.</li>
-          <li>Stacks does <strong>not</strong> send your saved links or browsing data to our servers.</li>
-          <li>Stacks stores extension data locally in your browser profile using <code>chrome.storage.local</code>.</li>
-          <li>Data remains on your device unless you choose to export or share it yourself.</li>
+          <li>Stacks does <strong>not</strong> sell your data, and shows no ads.</li>
+          <li>We collect only what the product needs: your account identity and the content you choose to save.</li>
+          <li>You can export your data and delete your account (and all synced data) from inside the app.</li>
+          <li>The iOS app embeds no third-party advertising or analytics SDKs. Our backend uses
+              PostHog for product analytics (see below).</li>
         </ul>
 
-        <h2>Information Stacks Processes</h2>
-        <p>To provide core functionality, Stacks may process:</p>
+        <h2>The Stacks iOS App</h2>
+
+        <h3>Information we process</h3>
         <ul>
-          <li>Open tab URLs and titles</li>
-          <li>Window and tab metadata (such as open/seen timestamps)</li>
-          <li>User-created folders/categories and saved link stacks</li>
-          <li>Favicon/thumbnail references used for display</li>
-          <li>A profile identifier from Chrome (when available) to separate local data per signed-in browser profile</li>
+          <li><strong>Account data</strong> — your email address and display name, provided when you sign up with
+              email, Google, or Apple. Sign in with Apple supports Apple's private relay email.</li>
+          <li><strong>Saved content</strong> — links you save, titles, notes, folders, and imported items. Synced to
+              our server so your library follows you across devices.</li>
+          <li><strong>Phone numbers (optional)</strong> — if you invite someone to a shared folder by phone number,
+              we store that number so they auto-join when they sign up with it. We never send SMS ourselves —
+              invitation messages are sent from your own device via apps you choose (Messages, WhatsApp, Mail).</li>
+          <li><strong>Push tokens and timezone</strong> — used to deliver notifications you opt into (e.g. the daily
+              feed digest). Stored against your account; removed when you sign out or delete the account.</li>
+          <li><strong>Subscription status</strong> — whether your account has an active Stacks Premium subscription.
+              iOS payments are handled entirely by Apple; we never see your payment details.</li>
+          <li><strong>Location</strong> — the map tab shows your position <strong>on-device only</strong>.
+              Your location is never transmitted to our servers.</li>
         </ul>
 
-        <h2>How Information Is Used</h2>
+        <h3>How saved content is processed</h3>
         <ul>
-          <li>Save and organize tabs/windows into stacks</li>
-          <li>Let you reopen saved links/windows later</li>
-          <li>Support folder categorization and search</li>
-          <li>Keep your local extension data separated per browser profile</li>
+          <li><strong>AI summarization</strong> — for Premium features, the content of links you save (article text,
+              video transcripts, captions) is sent to <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>
+              (and, for audio transcription, OpenAI) to generate summaries. These providers process the content as
+              our service providers and do not use it for advertising.</li>
+          <li><strong>Content retrieval</strong> — public content of links you save or creators you follow may be
+              retrieved through <a href="https://apify.com/privacy-policy">Apify</a>, our scraping service provider.</li>
+          <li><strong>Maps geocoding</strong> — place names found in your saved content are geocoded via
+              OpenStreetMap's <a href="https://osmfoundation.org/wiki/Privacy_Policy">Nominatim</a> service to
+              power the map view. Queries contain place names only, never your identity.</li>
+          <li><strong>YouTube import</strong> — the optional playlist import uses YouTube API Services. By using it
+              you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; Google's
+              handling of that data is described in the
+              <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Stacks only requests
+              read-only access and stores just the links and titles you choose to import. You can revoke
+              Stacks' access at any time in your
+              <a href="https://myaccount.google.com/permissions">Google security settings</a>.</li>
         </ul>
 
-        <h2>Where Data Is Stored</h2>
+        <h3>Retention, deletion, export</h3>
+        <ul>
+          <li><strong>Export Data</strong> (Account tab) hands you a JSON file of everything stored for your account.</li>
+          <li><strong>Delete Account</strong> (Account tab) permanently deletes your account and all synced data
+              from our servers.</li>
+          <li>Signing out detaches this device's push token from your account.</li>
+        </ul>
+
+        <h2>The Stacks Chrome Extension</h2>
         <p>
-          Stacks stores data locally in your Chrome profile via <code>chrome.storage.local</code>.
-          Stacks does not operate a backend service for user data storage.
+          The extension organizes browser tabs/windows and saves your link stacks locally, with an optional
+          user-controlled sync feature.
+        </p>
+        <ul>
+          <li>Sync is <strong>opt-in</strong>. You can use the extension fully in local-only mode.</li>
+          <li>Data is stored locally in your browser profile via <code>chrome.storage.local</code>; when sync is
+              enabled, your saved stacks are also stored on your sync server account so data can sync across devices.</li>
+          <li>Extension permissions: <code>tabs</code> (read/manage tabs you choose to save),
+              <code>storage</code> (local stacks), <code>identity</code>/<code>identity.email</code>
+              (separate local data per Chrome profile), <code>bookmarks</code> (bookmark import),
+              <code>notifications</code> and <code>alarms</code> (reminders and background refresh),
+              <code>contextMenus</code> (right-click save), and <code>scripting</code> with broad host
+              access — used to read the page you explicitly save or import from (e.g. harvesting your own
+              saved posts) and to reach your sync server. The extension does not read pages in the
+              background or inject scripts except on your explicit action.</li>
+          <li>Uninstalling the extension removes extension-managed local data; <strong>Delete Account + Synced
+              Data</strong> removes remote synced data.</li>
+        </ul>
+
+        <h2>Analytics</h2>
+        <p>
+          Our backend sends product-usage events (e.g. sign-ins, link saves, summary generation) to
+          <a href="https://posthog.com/privacy">PostHog</a>, our analytics service provider, associated with
+          your account (including your email address) so we can understand feature usage and fix problems.
+          Events may include the <em>hostname</em> of sites you save from (e.g. "youtube.com"), never the
+          full links or their content. PostHog processes this data on our behalf and does not use it for
+          advertising. Deleting your account removes the identifying association.
         </p>
 
         <h2>Data Sharing and Selling</h2>
         <p>
-          Stacks does not sell, rent, or share your personal browsing data with third parties for advertising or marketing.
+          Stacks does not sell, rent, or share your personal data with third parties for advertising or
+          marketing. Data is shared only with the service providers named in this policy (Anthropic, OpenAI,
+          Apify, PostHog, and OpenStreetMap's Nominatim geocoder), solely to provide Stacks features; with
+          Apple for iOS subscription billing; and with Stripe if you subscribe through the Chrome
+          extension's web checkout (your card details go directly to Stripe and never touch our servers).
         </p>
-
-        <h2>Data Retention and Deletion</h2>
-        <ul>
-          <li>Your saved data stays available until you delete it in the extension or uninstall the extension.</li>
-          <li>Uninstalling the extension removes extension-managed local data from Chrome.</li>
-        </ul>
-
-        <h2>Permissions</h2>
-        <p>Stacks requests permissions only to support the extension's features:</p>
-        <ul>
-          <li><code>tabs</code>: read/manage tabs and windows you choose to save/close/reopen</li>
-          <li><code>storage</code>: store your stacks locally</li>
-          <li><code>identity</code> / <code>identity.email</code>: keep local data separated per signed-in Chrome profile</li>
-        </ul>
 
         <h2>Security</h2>
         <p>
-          We follow a local-first design and limit data handling to what is necessary for extension functionality.
-          No system can be guaranteed 100% secure, but Stacks minimizes data exposure by not transmitting saved user data to remote servers.
+          All traffic between the apps and our servers uses HTTPS. Access tokens are short-lived; passwords are
+          stored salted and hashed. Our backend runs on Railway with a PostgreSQL database.
         </p>
 
-        <h2>Children's Privacy</h2>
+        <h2>Changes</h2>
         <p>
-          Stacks is not directed to children under 13 and does not knowingly collect personal information from children.
-        </p>
-
-        <h2>Changes to This Policy</h2>
-        <p>
-          We may update this Privacy Policy to reflect product or legal changes. Material updates will be reflected by updating the effective date above.
+          We'll update this page when the policy changes and adjust the effective date above.
         </p>
 
         <h2>Contact</h2>
